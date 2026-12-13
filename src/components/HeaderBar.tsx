@@ -82,9 +82,9 @@ export function HeaderBar({
 
   return (
     <header className="relative z-30 bg-[#1c202a] border-b border-[#323949] px-3 xl:px-5 h-13 flex items-center justify-between gap-2 shrink-0">
-      <div className="flex items-center min-w-0 gap-2.5 xl:gap-4 h-full">
+      <div className="flex items-center min-w-0 gap-2 xl:gap-3 h-full">
         {/* Brand Block */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <BeamngEmblem className="w-7 h-7 shrink-0" />
           <div className="flex items-center gap-2 text-sm whitespace-nowrap">
             <span className="tracking-wide">
@@ -103,14 +103,14 @@ export function HeaderBar({
             type="button"
             onClick={() => setActiveTab('local')}
             className={cn(
-              'h-full px-2.5 xl:px-3.5 flex items-center gap-1.5 xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
+              'h-full px-2.5 2xl:px-3.5 flex items-center gap-1.5 2xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
               activeTab === 'local'
                 ? 'border-b-[#ff6600] bg-[#282e3c] text-white'
                 : 'border-b-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#222733]'
             )}
           >
             <HardDrive className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden xl:inline">{t.tabLocal}</span><span className="xl:hidden">Installed</span>
+            <span className="hidden 2xl:inline">{t.tabLocal}</span><span className="2xl:hidden">Installed</span>
             <span className="font-mono tabular-nums text-xs opacity-75">({localTotal})</span>
             {localUpdates > 0 && (
               <span className="px-1.5 py-0.2 bg-amber-400 text-black rounded-sm font-mono tabular-nums text-[11px] font-bold">
@@ -123,7 +123,7 @@ export function HeaderBar({
             type="button"
             onClick={() => setActiveTab('profiles')}
             className={cn(
-              'h-full px-2.5 xl:px-4 flex items-center gap-1.5 xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
+              'h-full px-2.5 2xl:px-3.5 flex items-center gap-1.5 2xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
               activeTab === 'profiles'
                 ? 'border-b-[#ff6600] bg-[#282e3c] text-white'
                 : 'border-b-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#222733]'
@@ -139,7 +139,7 @@ export function HeaderBar({
             type="button"
             onClick={() => setActiveTab('repo')}
             className={cn(
-              'h-full px-2.5 xl:px-3.5 flex items-center gap-1.5 xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
+              'h-full px-2.5 2xl:px-3.5 flex items-center gap-1.5 2xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
               activeTab === 'repo'
                 ? 'border-b-[#ff6600] bg-[#282e3c] text-white'
                 : 'border-b-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#222733]'
@@ -153,20 +153,20 @@ export function HeaderBar({
             type="button"
             onClick={() => setActiveTab('settings')}
             className={cn(
-              'h-full px-2.5 xl:px-3.5 flex items-center gap-1.5 xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
+              'h-full px-2.5 2xl:px-3.5 flex items-center gap-1.5 2xl:gap-2 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0',
               activeTab === 'settings'
                 ? 'border-b-[#ff6600] bg-[#282e3c] text-white'
                 : 'border-b-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#222733]'
             )}
           >
             <Settings className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden xl:inline">{t.tabSettings}</span><span className="xl:hidden">Settings</span>
+            <span className="hidden 2xl:inline">{t.tabSettings}</span><span className="2xl:hidden">Settings</span>
           </button>
         </nav>
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-1.5 xl:gap-2.5 shrink-0">
+      <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
         {config && config.stagedCount > 0 && (
           <Button variant="amber" size="default" onClick={onSyncStaged} className="whitespace-nowrap shrink-0">
             <PackageCheck className="w-3.5 h-3.5 shrink-0" />
@@ -226,7 +226,7 @@ export function HeaderBar({
                 )}
                 <span className="inline-flex items-baseline gap-1 leading-none">
                   <span>{launchingGame ? t.launchingGameBtn : t.startGame}</span>
-                  <span className="hidden xl:inline text-[11px] font-sans font-normal leading-none opacity-90">({activeModeLabel})</span>
+                  <span className="hidden 2xl:inline text-[11px] font-sans font-normal leading-none opacity-90">({activeModeLabel})</span>
                 </span>
               </button>
               <button

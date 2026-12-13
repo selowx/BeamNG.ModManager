@@ -13,6 +13,27 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: '0.1.1',
+    date: '2026-12-14',
+    title: 'Windows MSVC Runtime Packaging Fix & Toolbar Spacing',
+    summary:
+      'Fixes startup failures caused by missing libunwind.dll on clean Windows systems and resolves toolbar/header crowding at standard 1380px desktop widths.',
+    changes: [
+      {
+        category: 'Added',
+        text: 'Windows MSVC CI pipeline (`.github/workflows/windows-build.yml`), static CRT config (`.cargo/config.toml`), `npm run build:windows`, and `scripts/check-windows-runtime.ps1` (`dumpbin` DLL import audit + 15-second clean-`PATH` startup check) via PR #2 (`@vgarcia007`).',
+      },
+      {
+        category: 'Fixed',
+        text: 'Fixed Windows startup failure (`libunwind.dll` missing, #1) by targeting `x86_64-pc-windows-msvc` with statically linked VC runtime and guarding non-MSVC Windows builds in `src-tauri/build.rs`.',
+      },
+      {
+        category: 'Fixed',
+        text: 'Moved the mod count and total archive size strip into the `LocalModsView` sidebar so it no longer overlaps `Update All`, and tuned `HeaderBar` / `LocalModsView` `xl` vs `2xl` breakpoints for clean spacing at `1380px`.',
+      },
+    ],
+  },
+  {
     version: '0.1.0',
     date: '2026-11-15',
     title: 'Initial Public Release — Profiles v2, Stateful Download Manager & Lua Game Bridge',

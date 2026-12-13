@@ -5,6 +5,17 @@ All notable changes to BeamNG ModManager are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-14 — Windows MSVC Runtime Packaging Fix & Toolbar Spacing
+
+Fixes startup failures caused by missing `libunwind.dll` on clean Windows systems and resolves toolbar/header crowding at standard `1380px` desktop widths.
+
+### Added
+- **Windows MSVC CI & Runtime Verification (PR #2):** Added `.github/workflows/windows-build.yml`, `.cargo/config.toml` (`+crt-static`), `npm run build:windows`, and `scripts/check-windows-runtime.ps1` (`dumpbin` DLL import audit + 15-second clean-`PATH` startup test) thanks to `@vgarcia007`.
+
+### Fixed
+- **Missing `libunwind.dll` Startup Failure (#1):** Switched Windows release packaging to `x86_64-pc-windows-msvc` with a statically linked VC runtime and added a `src-tauri/build.rs` guard rejecting non-MSVC Windows builds.
+- **Installed Mods Toolbar & Header Crowding:** Moved the mod count/total size summary (`LocalModsView.tsx`) beneath the sidebar heading so it no longer collides with `Update All`, deferred verbose `Check Updates`/`Per Page:` labels to `2xl`, and tightened `HeaderBar.tsx` tab breakpoints (`Installed`, `Settings`, `Play`) for generous spacing at `1280px–1535px`.
+
 ## [0.1.0] - 2026-11-15 — Initial Public Release — Profiles v2, Stateful Download Manager & Lua Game Bridge
 
 Foundational `v0.1.0` desktop release built on Tauri v2 (Rust) and React 19 combining parallel local mod management, Profiles v2, a resumable Download Manager, and the `v1.0.0` in-game Lua HTTP/1.1 bridge.

@@ -109,6 +109,9 @@ export function LocalModsView(props: LocalModsViewProps) {
           <span className="inline-block w-2 h-4 bg-[#ff6600] -skew-x-[18deg] shrink-0" />
           <span>{t.tabLocal}</span>
         </h2>
+        <div className="px-1 -mt-2 text-[11px] font-mono tabular-nums text-zinc-400">
+          {filteredLocalMods.length} / {localStats.total} mods · {formatBytes(localStats.totalBytes)}
+        </div>
 
         <div className="space-y-1">
           <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Status</div>
@@ -155,8 +158,8 @@ export function LocalModsView(props: LocalModsViewProps) {
       {/* Right Content Area */}
       <div className="flex-1 flex flex-col overflow-hidden bg-[#161922]">
         <div className="h-12 px-3 xl:px-5 bg-[#1c202a] border-b border-[#323949] flex items-center justify-between gap-2 xl:gap-3 shrink-0">
-          <div className="flex items-center gap-3 flex-1 min-w-0">
-            <div className="flex items-center flex-1 min-w-[160px] max-w-xs xl:max-w-sm h-8 rounded-sm border border-[#323949] bg-[#161922] focus-within:border-[#ff6600] focus-within:ring-1 focus-within:ring-[#ff6600]/40 overflow-hidden">
+          <div className="flex items-center flex-1 min-w-0">
+            <div className="flex items-center flex-1 min-w-[180px] max-w-sm h-8 rounded-sm border border-[#323949] bg-[#161922] focus-within:border-[#ff6600] focus-within:ring-1 focus-within:ring-[#ff6600]/40 overflow-hidden">
               <Search className="w-3.5 h-3.5 text-zinc-400 ml-2.5 shrink-0 pointer-events-none" />
               <input
                 type="text"
@@ -175,9 +178,6 @@ export function LocalModsView(props: LocalModsViewProps) {
                 </button>
               )}
             </div>
-            <span className="hidden xl:inline text-xs font-mono tabular-nums text-zinc-400 shrink-0 whitespace-nowrap">
-              {filteredLocalMods.length} / {localStats.total} · {formatBytes(localStats.totalBytes)}
-            </span>
           </div>
 
           <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
@@ -189,7 +189,7 @@ export function LocalModsView(props: LocalModsViewProps) {
             )}
             <Button variant="secondary" size="default" onClick={onCheckUpdates} disabled={checkingUpdates} title={t.checkUpdatesBtn}>
               <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdates ? 'animate-spin text-[#ff6600]' : ''}`} />
-              <span className="hidden xl:inline">{t.checkUpdatesBtn}</span>
+              <span className="hidden 2xl:inline">{t.checkUpdatesBtn}</span>
             </Button>
             <Button variant="outline" size="default" onClick={() => onBulkToggle(filteredLocalMods, true)} disabled={localLoading}>
               {t.enableAllBtn}
@@ -219,7 +219,7 @@ export function LocalModsView(props: LocalModsViewProps) {
             </div>
 
             <div className="flex items-center gap-1.5" title={t.perPageLabel}>
-              <span className="hidden xl:inline text-[11px] text-zinc-400">{t.perPageLabel}:</span>
+              <span className="hidden 2xl:inline text-[11px] text-zinc-400">{t.perPageLabel}:</span>
               <SelectDropdown
                 value={perPage}
                 onChange={(v) => handleSetPerPage(Number(v))}
