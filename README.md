@@ -6,7 +6,7 @@
 
 **Desktop mod manager, profile switcher, and Official Repository client for BeamNG.drive.**
 
-[![Release](https://img.shields.io/badge/release-v0.1.1-ff6600?style=for-the-badge)](https://github.com/selowx/BeamNG.ModManager/releases/latest)
+[![Release](https://img.shields.io/github/v/release/selowx/BeamNG.ModManager?include_prereleases&style=for-the-badge&color=ff6600)](https://github.com/selowx/BeamNG.ModManager/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-1c202a?style=for-the-badge)](https://github.com/selowx/BeamNG.ModManager/releases)
 [![Tauri](https://img.shields.io/badge/Tauri-2.2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=1c202a)](https://react.dev/)
@@ -31,14 +31,28 @@
 
 ## Features
 
-| Module | Capabilities |
-| :--- | :--- |
-| **Installed Mods** | Manages `mods/` and `mods_disabled/` directories, `.zip` drag-and-drop installation, protection locks (`pinned`), bulk enable/disable, per-mod `tag_id` update checking, `Update All`, and `3s` filesystem signature polling (`local-mods-changed`). |
-| **Profiles v2** | Switchable mod packs with `ModProfileRef` metadata, tag filters, `Strict` / `Keep Protected` pin policies, pre-apply diff preview, 1-step `Undo Last Switch` backup, live disk synchronization on active-profile edits, drift detection, missing-mod batch downloads, and JSON import/export. |
-| **Download Manager** | Two-tier sidebar dock + slide-over drawer + cross-tab mini status strip. Supports `1–3` concurrent transfer slots, `HTTP Range` (`206`) pause/resume on `.part` files, token-bucket bandwidth throttling, ZIP magic-header checks, and automatic `mods_staging/` routing when BeamNG.drive is running. |
-| **Official Repo & Lua Bridge** | Server-side `api.beamng.com` search with HTTP `429`/`503` backoff cooldown reporting and `repo_catalog.json` offline snapshot fallback, paired with the in-game Lua HTTP/1.1 bridge (`modmanagerBridge.lua` on `127.0.0.1:23519`) for authenticated browsing, subscriptions, and `/v1/reload` hot-reloading. |
-| **Health & Conflict Scanner** | Parallel `.zip` archive inspection (`rayon`) detecting corrupted archives, duplicate mod IDs, and internal file-overwrite conflicts across installed mods. |
-| **Settings & Launch Control** | Persisted `Steam` / `Direct (.exe)` game launch mode, Win32 clipboard input context menu, Explorer folder shortcuts, and scoped cache clearing (`repo`, `local_metadata`, `staging_parts`). |
+### Installed Mods Management
+- **Active & Disabled Directories:** Manages `mods/` and `mods_disabled/` with `.zip` drag-and-drop installation, bulk enable/disable, and `3 s` filesystem signature polling (`local-mods-changed`).
+- **Protection Locks (`pinned`):** Pin essential mods so bulk disables or profile switches never remove them unexpectedly.
+- **Per-Mod Update Checking:** Tracks `tag_id` metadata to check individual updates or run **Update All** directly against the Official Repository.
+
+### Profiles v2
+- **Switchable Mod Packs:** Organizes mods with `ModProfileRef` metadata, tag filters, and `Strict` / `Keep Protected` pin policies.
+- **Safe Switching & Recovery:** Shows a pre-apply diff preview before touching disk, keeps a 1-step **Undo Last Switch** backup, and detects drift when files change outside the app.
+- **Live Sync & Sharing:** Synchronizes edits on the active profile straight to disk, batch-downloads missing mods, and supports JSON import/export.
+
+### Download Manager
+- **Persistent Queue & Drawer UI:** Two-tier sidebar dock, slide-over transfer drawer, and cross-tab mini status strip with `1–3` concurrent transfer slots.
+- **Resumable & Throttled Transfers:** Supports `HTTP Range` (`206`) pause/resume on `.part` files, token-bucket bandwidth throttling, and ZIP magic-header validation.
+- **Safe In-Game Staging:** Automatically routes downloads to `mods_staging/` while BeamNG.drive is running.
+
+### Official Repository & In-Game Lua Bridge
+- **Resilient Repo Browsing:** Server-side `api.beamng.com` search with HTTP `429`/`503` backoff cooldown reporting and `repo_catalog.json` offline snapshot fallback.
+- **In-Game Lua Bridge:** Communicates with `modmanagerBridge.lua` over loopback HTTP/1.1 (`127.0.0.1:23519` + `X-Bridge-Token`) for authenticated browsing, subscriptions, and `/v1/reload` hot-reloading.
+
+### Health Scanner, Settings & Launch Control
+- **Parallel Archive Diagnostics:** Inspects installed `.zip` archives in parallel (`rayon`) to detect corrupted archives, duplicate mod IDs, and internal file-overwrite conflicts.
+- **Launch & Maintenance Tools:** Persisted `Steam` / `Direct (.exe)` game launch mode, Win32 clipboard input context menu, Explorer folder shortcuts, and scoped cache clearing (`repo`, `local_metadata`, `staging_parts`).
 
 > [!IMPORTANT]
 > Clearing caches or editing profiles never deletes user `.zip` archives without an explicit delete action, and `pinned` mods remain preserved across bulk disable operations unless unlocked or overridden by `Strict` policy.
